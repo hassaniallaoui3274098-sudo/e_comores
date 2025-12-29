@@ -1,0 +1,119 @@
+// Gestion du menu mobile
+document.addEventListener('DOMContentLoaded', function() {
+  // Éléments DOM
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mainNav = document.getElementById('mainNav');
+  const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+  
+  // Fonction pour ouvrir/fermer le menu mobile
+  function toggleMobileMenu() {
+    const isOpening = !mainNav.classList.contains('mobile-open');
+    
+    // Toggle classes
+    mainNav.classList.toggle('mobile-open');
+    mobileNavOverlay.classList.toggle('mobile-open');
+    document.body.classList.toggle('menu-open', isOpening);
+    
+    // Changer l'icône du bouton
+    if (isOpening) {
+      mobileMenuBtn.innerHTML = '✕'; // Icône "fermer"
+      mobileMenuBtn.setAttribute('aria-label', 'Fermer le menu');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    } else {
+      mobileMenuBtn.innerHTML = '☰'; // Icône "menu"
+      mobileMenuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  
+  // Fonction pour fermer le menu mobile
+  function closeMobileMenu() {
+    mainNav.classList.remove('mobile-open');
+    mobileNavOverlay.classList.remove('mobile-open');
+    document.body.classList.remove('menu-open');
+    mobileMenuBtn.innerHTML = '☰';
+    mobileMenuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+  
+  // Événements
+  if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    // Initialiser l'accessibilité
+    mobileMenuBtn.setAttribute('aria-label', 'Ouvrir le menu');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenuBtn.setAttribute('aria-controls', 'mainNav');
+  }
+  
+  if (mobileNavOverlay) {
+    mobileNavOverlay.addEventListener('click', closeMobileMenu);
+  }
+  
+  // Fermer le menu quand on clique sur un lien
+  const navLinks = document.querySelectorAll('.main-nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+  
+  // Fermer le menu avec la touche Échap
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && mainNav.classList.contains('mobile-open')) {
+      closeMobileMenu();
+    }
+  });
+  
+  // Fermer le menu quand on redimensionne la fenêtre vers desktop
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768 && mainNav.classList.contains('mobile-open')) {
+      closeMobileMenu();
+    }
+  });
+  
+  // Gestion du focus pour l'accessibilité
+  function trapFocus(element) {
+    const focusableElements = element.querySelectorAll(
+      'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const firstFocusable = focusableElements[0];
+    const lastFocusable = focusableElements[focusableElements.length - 1];
+    
+    element.addEventListener('keydown', function(e) {
+      if (e.key === 'Tab') {
+        if (e.shiftKey) {
+          // Shift + Tab
+          if (document.activeElement === firstFocusable) {
+            lastFocusable.focus();
+            e.preventDefault();
+          }
+        } else {
+          // Tab seul
+          if (document.activeElement === lastFocusable) {
+            firstFocusable.focus();
+            e.preventDefault();
+          }
+        }
+      }
+    });
+  }
+  
+  // Appliquer le trap de focus quand le menu est ouvert
+  if (mainNav) {
+    trapFocus(mainNav);
+  }
+});
+
+// Fonction pour mettre à jour dynamiquement la navigation
+function updateNavigation(currentPage) {
+  const navLinks = document.querySelectorAll('.main-nav a');
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === currentPage || 
+        link.getAttribute('href').includes(currentPage)) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// Exemple d'utilisation pour marquer la page active
+// Appeler cette fonction sur chaque page:
+// updateNavigation('index.php');

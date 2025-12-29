@@ -1,0 +1,45 @@
+/* === INSCRIPTION GÉRANT === */
+.inscription-container {
+  max-width: 500px;
+  margin: 60px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.inscription-container h2 {
+  color: #2b7a0b;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.inscription-container label {
+  display: block;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.inscription-container input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+}
+
+.inscription-container button {
+  background-color: #2b7a0b;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.inscription-container button:hover {
+  background-color: #46b80a;
+}

@@ -1,0 +1,188 @@
+/* Variables CSS */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --white: #ffffff;
+  --border-color: #e1e8ed;
+  --shadow: 0 2px 10px rgba(0,0,0,0.1);
+  --radius: 8px;
+}
+
+/* Header styles */
+.site-header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 45px;
+  width: auto;
+  border-radius: 6px;
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+/* Navigation principale - Desktop */
+.main-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: var(--primary-color);
+  background: rgba(52, 152, 219, 0.05);
+}
+
+.main-nav a.active {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+/* Bouton menu mobile */
+.mobile-menu-btn {
+  display: none; /* Caché par défaut sur desktop */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-color);
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-menu-btn:hover {
+  background: rgba(52, 152, 219, 0.1);
+  color: var(--primary-color);
+}
+
+/* Overlay pour le menu mobile */
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+  
+  /* Afficher le bouton menu mobile */
+  .mobile-menu-btn {
+    display: flex !important;
+    order: 3; /* Place le bouton à droite */
+  }
+  
+  /* Cacher la navigation principale par défaut sur mobile */
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--white);
+    flex-direction: column;
+    padding: 2rem 1rem;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+    transition: right 0.3s ease;
+    gap: 0.5rem;
+    overflow-y: auto;
+  }
+  
+  /* Quand le menu est ouvert */
+  .main-nav.mobile-open {
+    right: 0;
+  }
+  
+  .main-nav a {
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    text-align: left;
+    width: 100%;
+    border: 1px solid var(--border-color);
+    margin-bottom: 0.25rem;
+  }
+  
+  .main-nav a:hover {
+    background: rgba(52, 152, 219, 0.1);
+    border-color: var(--primary-color);
+  }
+  
+  .main-nav a.active {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+  }
+  
+  /* Afficher l'overlay quand le menu est ouvert */
+  .mobile-nav-overlay.mobile-open {
+    display: block;
+  }
+  
+  /* Empêcher le scroll du body quand le menu est ouvert */
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+  .main-nav {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .logo h1 {
+    font-size: 1.25rem;
+  }
+}
